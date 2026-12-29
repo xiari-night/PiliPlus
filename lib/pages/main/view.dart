@@ -50,7 +50,7 @@ class _MainAppState extends PopScopeState<MainApp>
     addObserverMobile(this);
     if (Platform.isIOS) {
       _navigationLayoutSubscription = IOSNavigationLayout.changes.listen(
-        (layout) => _mainController.iosNavigationLayout.value = layout,
+        (layout) => _mainController.systemNavigationLayout.value = layout,
         onError: (Object error, StackTrace stack) => FlutterError.reportError(
           FlutterErrorDetails(
             exception: error,
@@ -328,7 +328,7 @@ class _MainAppState extends PopScopeState<MainApp>
   Widget build(BuildContext context) => Obx(_buildLayout);
 
   Widget _buildLayout() {
-    final layout = _mainController.iosNavigationLayout.value;
+    final layout = _mainController.iosNavigationLayout;
     final verticalBar = layout.verticalBar;
     final placement = _mainController.navigationPlacement;
     final systemTabs = placement == .verticalGlass || placement == .bottomGlass;

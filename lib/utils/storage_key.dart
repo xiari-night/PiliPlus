@@ -246,6 +246,7 @@ abstract final class SettingBoxKey {
       dynamicsShowAllFollowedUp = 'dynamicsShowAllFollowedUp',
       useSideBar = 'useSideBar',
       hideSideBarLabel = 'hideSideBarLabel',
+      iosGlassNavigation = 'iosGlassNavigation',
       enableMYBar = 'enableMYBar',
       hideTopBar = 'hideSearchBar',
       hideBottomBar = 'hideTabBar',

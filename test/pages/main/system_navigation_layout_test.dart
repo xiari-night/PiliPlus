@@ -48,6 +48,46 @@ const _tabs = <DuoNavigationItem>[
 ];
 
 void main() {
+  test('glass preference restores the custom bar and sidebar without losing the system layout', () {
+    const phone = IOSNavigationLayout(supportsGlassTabs: true);
+    for (final layout in [
+      phone,
+      _coverLayout,
+      _landscapeLayout,
+      _portraitLayout,
+    ]) {
+      final custom = layout.withGlassEnabled(false);
+      expect(custom.verticalBar, isNull);
+      expect(custom.supportsGlassTabs, isFalse);
+      expect(custom.topObstruction, isNull);
+      expect(
+        custom.placement(isPortrait: true, prefersSidebar: false),
+        MainNavigationPlacement.bottom,
+      );
+      expect(
+        custom.placement(isPortrait: true, prefersSidebar: true),
+        MainNavigationPlacement.sidebar,
+      );
+      expect(
+        custom.placement(isPortrait: false, prefersSidebar: false),
+        MainNavigationPlacement.sidebar,
+      );
+      expect(layout.withGlassEnabled(true), same(layout));
+    }
+    expect(
+      phone
+          .withGlassEnabled(true)
+          .placement(isPortrait: true, prefersSidebar: false),
+      MainNavigationPlacement.bottomGlass,
+    );
+    expect(
+      const IOSNavigationLayout()
+          .withGlassEnabled(true)
+          .placement(isPortrait: true, prefersSidebar: false),
+      MainNavigationPlacement.bottom,
+    );
+  });
+
   test('portrait header shares the status row without using a second row', () {
     const layout = IOSNavigationLayout(
       supportsGlassTabs: true,

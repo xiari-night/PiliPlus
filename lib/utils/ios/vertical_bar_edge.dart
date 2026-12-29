@@ -22,6 +22,10 @@ class IOSNavigationLayout {
   final double? topObstruction;
   final IOSInlineHeaderLayout? inlineHeader;
 
+  // Suppress Duo-specific insets and inline headers together with native tabs.
+  IOSNavigationLayout withGlassEnabled(bool enabled) =>
+      enabled ? this : const IOSNavigationLayout();
+
   EdgeInsets contentPadding(EdgeInsets safeArea, Size size) {
     if (verticalBar case final bar?) return bar.contentPadding(safeArea);
     final actualTop = topObstruction;

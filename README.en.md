@@ -36,7 +36,7 @@ On iPhone Duo, iOS draws and positions the same Liquid Glass tab bar in folded, 
 
 On the Dynamics tab, the followed-creator sidebar stays visible on the Duo cover display and widens when unfolded. Names wrap, and windows too narrow for both panes use a drawer on the same side. An explicit top or drawer preference still applies.
 
-Other iPhones also use the system tab bar for bottom navigation on iOS 26 and later.
+On iPhones running iOS 26 or later, the system tab bar is enabled by default. Turn off “液态玻璃底栏” in Appearance settings to restore the original navigation.
 
 ## Disclaimer
 

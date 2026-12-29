@@ -130,7 +130,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
     final sideClearance = DuoHeaderInsets.of(context);
     final isPortrait = MediaQuery.isPortraitOf(context);
     return Obx(() {
-      final navigation = _mainController.iosNavigationLayout.value;
+      final navigation = _mainController.iosNavigationLayout;
       final adaptForDuo =
           navigation.verticalBar != null ||
           (navigation.supportsGlassTabs &&

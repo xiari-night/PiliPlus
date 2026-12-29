@@ -37,9 +37,12 @@ class MainController extends GetxController
   late final bool hideBottomBar;
   late final barHideType = Pref.barHideType;
   bool isPortrait = true;
-  final iosNavigationLayout = const IOSNavigationLayout().obs;
+  final systemNavigationLayout = const IOSNavigationLayout().obs;
+  final iosGlassEnabled = Pref.iosGlassNavigation.obs;
+  IOSNavigationLayout get iosNavigationLayout =>
+      systemNavigationLayout.value.withGlassEnabled(iosGlassEnabled.value);
   MainNavigationPlacement get navigationPlacement =>
-      iosNavigationLayout.value.placement(
+      iosNavigationLayout.placement(
         isPortrait: isPortrait,
         prefersSidebar: useSideBar,
       );

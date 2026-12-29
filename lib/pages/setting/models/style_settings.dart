@@ -78,7 +78,7 @@ List<SettingsModel> get styleSettings => [
   ),
   const SwitchModel(
     title: '改用侧边栏',
-    subtitle: '开启后替换顶栏和底栏；iPhone Duo 展开竖屏仍使用系统底栏',
+    subtitle: '开启后替换顶栏和底栏。启用液态玻璃时，iPhone Duo 展开竖屏仍使用系统底栏',
     leading: Icon(Icons.chrome_reader_mode_outlined),
     setKey: SettingBoxKey.useSideBar,
     defaultVal: false,
@@ -132,6 +132,16 @@ List<SettingsModel> get styleSettings => [
     defaultVal: true,
     needReboot: true,
   ),
+  if (Platform.isIOS)
+    SwitchModel(
+      title: '液态玻璃底栏',
+      subtitle: 'iOS 26 及以上的 iPhone 使用系统标签栏，关闭后恢复应用原有导航',
+      leading: const Icon(Icons.blur_on),
+      setKey: SettingBoxKey.iosGlassNavigation,
+      defaultVal: true,
+      onChanged: (value) =>
+          Get.find<MainController>().iosGlassEnabled.value = value,
+    ),
   const SwitchModel(
     title: 'MD3样式底栏',
     subtitle: '仅对应用自绘底栏生效，关闭可变窄',

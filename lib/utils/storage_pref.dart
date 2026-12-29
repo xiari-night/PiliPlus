@@ -775,6 +775,9 @@ abstract final class Pref {
         defaultValue: DynamicBadgeMode.number.index,
       )];
 
+  static bool get iosGlassNavigation =>
+      _setting.get(SettingBoxKey.iosGlassNavigation, defaultValue: true);
+
   static bool get enableMYBar =>
       _setting.get(SettingBoxKey.enableMYBar, defaultValue: true);
 
