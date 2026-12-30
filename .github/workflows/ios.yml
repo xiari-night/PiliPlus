@@ -13,9 +13,7 @@ on:
 jobs:
   build-macos-app:
     name: Release IOS
-    runs-on: xcode-27
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -27,7 +25,7 @@ jobs:
           xcodebuild -version
           sdk=$(xcrun --sdk iphoneos --show-sdk-version)
           echo "iOS SDK $sdk"
-          [[ "$sdk" == 27.2* ]]
+          [[ "$sdk" == 26.* ]]
 
       - name: Setup flutter
         uses: subosito/flutter-action@v2
@@ -49,12 +47,12 @@ jobs:
           app=build/ios/iphoneos/Runner.app
           built_sdk=$(plutil -extract DTSDKName raw "$app/Info.plist")
           echo "Runner SDK: $built_sdk"
-          [[ "$built_sdk" == iphoneos27.2* ]]
+          [[ "$built_sdk" == iphoneos26.* ]]
           LC_ALL=C grep -aFq -- '--enable-hwaccel=av1_videotoolbox' "$app/Frameworks/Avcodec.framework/Avcodec"
           ln -sf ./build/ios/iphoneos Payload
           # make AltSign happy...
           find Payload/Runner.app/Frameworks -type d -name "*.framework" -exec codesign --force --sign - --preserve-metadata=identifier,entitlements {} \;
-          zip -r9 PiliPlus_ios_${{env.version}}_Glass27.ipa Payload/Runner.app
+          zip -r9 PiliPlus_ios_${{env.version}}_Glass26.ipa Payload/Runner.app
 
       - name: Release
         if: ${{ github.event.inputs.tag != '' }}
